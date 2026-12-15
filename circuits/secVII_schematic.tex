@@ -1,0 +1,210 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,bm}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,backgrounds,calc}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\qhat}{\hat{q}}
+\newcommand{\phat}{\hat{p}}
+
+\definecolor{ink}{HTML}{333333}
+\definecolor{seqblue}{HTML}{C4E4F5}      % sigma_x-controlled translations, imposed conditions
+\definecolor{corryellow}{HTML}{FBEABD}   % sigma_y-controlled correction displacements
+\definecolor{gaussmint}{HTML}{DDECE4}    % Gaussian operations, inherited conditions
+\definecolor{muted}{HTML}{56616A}
+\definecolor{seqbluedark}{HTML}{3F7FB0}
+\definecolor{corryellowdark}{HTML}{B8902F}
+\definecolor{gaussmintdark}{HTML}{5C9A78}
+
+\tikzset{
+  wire/.style={draw=ink,line width=.6pt},
+  panel/.style={draw=ink!70,fill=white,rounded corners=8pt,line width=.6pt},
+  letter/.style={anchor=west,font=\sffamily\fontsize{11}{13}\selectfont\bfseries,inner sep=0pt},
+  title/.style={anchor=west,font=\sffamily\fontsize{9}{11}\selectfont\bfseries,inner sep=0pt},
+  gate/.style={draw=ink,rounded corners=2pt,line width=.55pt,minimum height=.40cm,
+    minimum width=.72cm,inner sep=1.2pt,align=center,font=\sffamily\fontsize{7.5}{9}\selectfont},
+  gV/.style={gate,fill=seqblue},
+  gW/.style={gate,fill=corryellow},
+  gR/.style={gate,fill=white,minimum width=.40cm},
+  gauss/.style={gate,fill=gaussmint,minimum width=.86cm},
+  reset/.style={gate,fill=white,minimum width=.50cm,minimum height=.32cm,
+    font=\sffamily\fontsize{6.3}{8}\selectfont},
+  labelleft/.style={anchor=east,inner sep=2pt},
+  head/.style={inner sep=0pt,font=\sffamily\fontsize{7}{8.5}\selectfont,text=ink},
+  note/.style={inner sep=0pt,font=\sffamily\fontsize{7}{8.5}\selectfont,text=muted},
+  frame/.style={draw=muted,dash pattern=on 2pt off 1.5pt,line width=.5pt,rounded corners=4pt},
+  tag/.style={inner sep=1pt,fill=white,font=\sffamily\fontsize{7}{8}\selectfont,text=ink},
+  cavity/.style={circle,draw=ink,line width=.6pt,fill=white,minimum size=.76cm,inner sep=0pt,
+    font=\sffamily\fontsize{9}{10}\selectfont\bfseries},
+  couple/.style={draw=seqbluedark,line width=1.3pt,line cap=round},
+}
+
+\newcommand{\checkT}[2]{%
+  \node[draw=#2,line width=.75pt,fill=white,minimum size=.27cm,inner sep=0pt] (ck) at #1 {};
+  \draw[#2,line width=.6pt] (ck.north west)--(ck.south east) (ck.north east)--(ck.south west);
+}
+\newcommand{\sqz}[3]{%
+  \draw[draw=gaussmintdark,fill=gaussmintdark!45,line width=.5pt] #1 ellipse ({#2} and {#3});
+}
+\newcommand{\seqsingle}[3]{%
+  \draw[frame] (#1,\yt+.36) rectangle ({#1+2.16},\ybot);
+  \node[tag,anchor=west] at ({#1+.05},\yt+.36) {$\times N_{\rm s}$};
+  \node[gR] at ({#1+.27},\yt) {$R_k$};
+  \draw[wire] ({#1+.90},\yt)--({#1+.90},#2);
+  \node[gV] at ({#1+.90},\yt) {$\hat\sigma_x$};
+  \node[gV] at ({#1+.90},#2) {$v_k\qhat_{#3}$};
+  \draw[wire] ({#1+1.70},\yt)--({#1+1.70},#2);
+  \node[gW] at ({#1+1.70},\yt) {$\hat\sigma_y$};
+  \node[gW] at ({#1+1.70},#2) {$w_k\phat_{#3}$};
+}
+\newcommand{\seqhead}[2]{%
+  \node[head,anchor=base] at (#1,-1.00) {#2};
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{8}{10}\selectfont]
+
+\begin{scope}
+\path[panel] (0,0) rectangle (5.30,-4.25);
+\node[letter] at (.28,-.34) {a};
+\node[title] at (.80,-.34) {Hardware};
+\coordinate (T) at (2.65,-2.08);
+\coordinate (C1) at (1.45,-1.22);
+\coordinate (C2) at (3.85,-1.22);
+\coordinate (C3) at (1.45,-2.94);
+\coordinate (C4) at (3.85,-2.94);
+\foreach \c in {C1,C2,C3,C4} \draw[couple] (T)--(\c);
+\draw[wire] (T)--(2.65,-2.50);
+\draw[wire,line join=round]
+  (2.65,-2.50)--(2.77,-2.57)--(2.53,-2.69)--(2.77,-2.81)--(2.53,-2.93)--(2.77,-3.05)--(2.53,-3.17)--(2.65,-3.24)--(2.65,-3.48);
+\node[note,text=ink,anchor=north] at (2.65,-3.56) {readout};
+\node[draw=ink,line width=.6pt,fill=white,minimum size=.38cm,inner sep=0pt] (tm) at (T) {};
+\draw[ink,line width=.6pt] (tm.north west)--(tm.south east) (tm.north east)--(tm.south west);
+\node[note,text=ink,anchor=west] at (2.93,-2.08) {transmon};
+\node[cavity] at (C1) {1};
+\node[cavity] at (C2) {2};
+\node[cavity] at (C3) {3};
+\node[cavity] at (C4) {4};
+\foreach \c/\s in {C1/-1,C3/-1,C2/1,C4/1}
+  \node[gate,fill=gaussmint,minimum width=.36cm,minimum height=.32cm,
+        font=\sffamily\fontsize{7}{8}\selectfont] at ($(\c)+(\s*.88,0)$) {$S(\pm r)$};
+\end{scope}
+
+\begin{scope}
+\path[panel] (5.55,0) rectangle (10.85,-4.25);
+\node[letter] at (5.83,-.34) {b};
+\node[title] at (6.35,-.34) {Stabilizer generators};
+\coordinate (M1) at (7.05,-1.30);
+\coordinate (M2) at (9.35,-1.30);
+\coordinate (M3) at (7.05,-3.36);
+\coordinate (M4) at (9.35,-3.36);
+\coordinate (KZ) at ($(M1)!.5!(M4)$);
+\path[fill=seqblue,draw=seqbluedark,line width=.6pt] (M1) rectangle (M4);
+\foreach \m in {M1,M2,M3,M4} \draw[ink!85,line width=.55pt] (KZ)--(\m);
+\path[fill=gaussmint,draw=gaussmintdark,line width=.6pt]
+  (M1) arc[start angle=180,end angle=0,x radius=1.15,y radius=.48] -- cycle;
+\path[fill=gaussmint,draw=gaussmintdark,line width=.6pt]
+  (M3) arc[start angle=180,end angle=360,x radius=1.15,y radius=.48] -- cycle;
+\draw[gaussmintdark,line width=1.1pt,dash pattern=on 3pt off 2pt] ($(M1)+(-.62,0)$)--($(M3)+(-.62,0)$);
+\checkT{(KZ)}{seqbluedark}
+\node[font=\sffamily\fontsize{7.5}{9}\selectfont,text=ink,inner sep=1pt,fill=seqblue] at ($(KZ)+(0,.74)$) {$Z_1Z_2Z_3Z_4$};
+\foreach \m in {M1,M2,M3}
+  \draw[seqbluedark,line width=1.1pt] (\m) circle (.47);
+\foreach \m in {M1,M2,M3,M4}
+  \node[circle,draw=ink,line width=.6pt,fill=gaussmint,minimum size=.70cm,inner sep=0pt] at (\m) {};
+\foreach \m in {M1,M2,M3,M4} {\sqz{(\m)}{.25}{.085}}
+\foreach \m/\k in {M1/1,M2/2,M3/3,M4/4}
+  \node[font=\sffamily\fontsize{9}{10}\selectfont\bfseries,text=ink,inner sep=0pt] at (\m) {\k};
+\draw[-{Stealth[length=4pt]},corryellowdark,line width=.9pt] ($(KZ)+(.20,-.20)$)--($(M4)+(-.36,.36)$);
+\node[anchor=east,inner sep=0pt,text=seqbluedark] at (6.51,-.86) {$\hat S_p^{1}$};
+\node[anchor=west,inner sep=0pt,text=seqbluedark] at (9.89,-.86) {$\hat S_p^{2}$};
+\node[anchor=east,inner sep=0pt,text=seqbluedark] at (6.51,-3.80) {$\hat S_p^{3}$};
+\node[anchor=west,inner sep=0pt] at (9.83,-3.36) {pivot};
+\node[anchor=south,inner sep=0pt] at (8.20,-.76) {$X_1X_2$};
+\node[anchor=north,inner sep=0pt] at (8.20,-3.88) {$X_3X_4$};
+\node[anchor=south,inner sep=0pt,rotate=90] at (6.29,-2.33) {$X_L=X_1X_3$};
+\end{scope}
+
+\begin{scope}[xshift=11.10cm]
+\path[panel] (0,0) rectangle (6.30,-4.25);
+\node[letter] at (.28,-.34) {c};
+\node[title] at (.80,-.34) {Gaussian encoding};
+\foreach \j/\y in {1/-1.36,2/-2.08,3/-2.80,4/-3.52} {
+  \draw[wire] (1.20,\y)--(5.62,\y);
+  \node[labelleft] at (1.17,\y) {mode \j};
+  \node[gate,fill=gaussmint,minimum width=.42cm] at (1.66,\y) {$S(\pm r)$};
+}
+\node[gV,minimum width=1.14cm] at (2.86,-1.36) {GKP $\ket{0}$};
+\foreach \y in {-2.08,-2.80,-3.52} \node[gV,minimum width=1.14cm] at (2.86,\y) {GKP $\ket{+}$};
+\path[fill=gaussmint,draw=gaussmintdark,line width=.55pt,rounded corners=3pt]
+  (3.62,-1.10) rectangle (5.28,-3.78);
+\node[head,anchor=base] at (4.45,-.92) {$\hat U$};
+\foreach \x/\y in {3.95/-2.08,4.45/-2.80,4.95/-3.52} {
+  \draw[wire] (\x,-1.36)--(\x,\y);
+  \fill[ink] (\x,\y) circle (.055);
+  \draw[wire,fill=white] (\x,-1.36) circle (.13);
+  \draw[wire] (\x-.13,-1.36)--(\x+.13,-1.36) (\x,-1.23)--(\x,-1.49);
+}
+\draw[decorate,decoration={brace,amplitude=4pt},draw=muted] (5.72,-1.24)--(5.72,-3.64);
+\node[anchor=west,inner sep=2pt] at (5.84,-2.44) {$\rho$};
+\end{scope}
+
+\begin{scope}[yshift=-4.50cm]
+\def\yt{-1.62}
+\def\yone{-2.22}
+\def\ytwo{-2.72}
+\def\ythree{-3.22}
+\def\yfour{-3.72}
+\def\ybot{-4.04}
+\path[panel] (0,0) rectangle (17.40,-4.40);
+\node[letter] at (.28,-.34) {d};
+\node[title] at (.80,-.34) {Reduced protocol, all-momentum input};
+\draw[wire] (1.98,\yt)--(16.14,\yt);
+\foreach \y in {\yone,\ytwo,\ythree,\yfour} \draw[wire] (1.98,\y)--(16.40,\y);
+\node[labelleft] at (1.95,\yt) {transmon\enspace$\ket{0}_a$};
+\node[labelleft] at (1.95,\yone) {mode 1\enspace$\ket{\mathrm{vac}}$};
+\node[labelleft] at (1.95,\ytwo) {mode 2\enspace$\ket{\mathrm{vac}}$};
+\node[labelleft] at (1.95,\ythree) {mode 3\enspace$\ket{\mathrm{vac}}$};
+\node[labelleft] at (1.95,\yfour) {mode 4\enspace$\ket{\mathrm{vac}}$};
+\node[gauss] at (2.45,\yone) {$S(-r)$};
+\node[gauss] at (2.45,\ytwo) {$S(-r)$};
+\node[gauss] at (2.45,\ythree) {$S(-r)$};
+\node[gauss] at (2.45,\yfour) {$S(-r_4)$};
+\seqhead{4.08}{$\hat S_p^{1}$}
+\seqsingle{3.00}{\yone}{1}
+\node[reset] at (5.45,\yt) {reset};
+\seqhead{6.88}{$\hat S_p^{2}$}
+\seqsingle{5.80}{\ytwo}{2}
+\node[reset] at (8.25,\yt) {reset};
+\seqhead{9.68}{$\hat S_p^{3}$}
+\seqsingle{8.60}{\ythree}{3}
+\node[reset] at (11.05,\yt) {reset};
+\def\xf{11.40}
+\draw[frame] (\xf,\yt+.36) rectangle ({\xf+4.20},\ybot);
+\node[tag,anchor=west] at ({\xf+.05},\yt+.36) {$\times 2$};
+\node[head,anchor=base] at ({\xf+2.10},-1.00) {$Z_1Z_2Z_3Z_4$};
+\node[gR] at ({\xf+.27},\yt) {$R_k$};
+\draw[wire] ({\xf+.90},\yt)--({\xf+.90},\yfour);
+\node[gV] at ({\xf+.90},\yt) {$\hat\sigma_x$};
+\node[gV] at ({\xf+.90},\yone) {$u_k\qhat_1$};
+\node[gV] at ({\xf+.90},\ytwo) {$u_k\qhat_2$};
+\node[gV] at ({\xf+.90},\ythree) {$u_k\qhat_3$};
+\node[gV] at ({\xf+.90},\yfour) {$u_k\qhat_4$};
+\draw[wire] ({\xf+1.70},\yt)--({\xf+1.70},\yfour);
+\node[gW] at ({\xf+1.70},\yt) {$\hat\sigma_y$};
+\node[gW] at ({\xf+1.70},\yfour) {$w_k\phat_4$};
+\node[gR] at ({\xf+2.32},\yt) {$R_k'$};
+\draw[wire] ({\xf+2.95},\yt)--({\xf+2.95},\yfour);
+\node[gV] at ({\xf+2.95},\yt) {$\hat\sigma_x$};
+\node[gV] at ({\xf+2.95},\yfour) {$v_k\qhat_4$};
+\draw[wire] ({\xf+3.75},\yt)--({\xf+3.75},\yfour);
+\node[gW] at ({\xf+3.75},\yt) {$\hat\sigma_y$};
+\node[gW] at ({\xf+3.75},\yfour) {$w_k'\phat_4$};
+\node[reset] at (15.89,\yt) {reset};
+\draw[decorate,decoration={brace,amplitude=4pt},draw=muted]
+  (16.50,\yone+.12)--(16.50,\yfour-.12);
+\node[anchor=west,inner sep=2pt] at (16.62,{(\yone+\yfour)/2}) {$\rho$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

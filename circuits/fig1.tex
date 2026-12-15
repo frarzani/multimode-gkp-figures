@@ -1,0 +1,133 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,bm}
+\usetikzlibrary{arrows.meta,fit,backgrounds,calc}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\qanc}{\hat{q}_{S_j}}
+\newcommand{\panc}{\hat{p}_{S_j}}
+\ifdefined\reviewfigure
+\definecolor{ink}{HTML}{0000FF}
+\definecolor{muted}{HTML}{0000FF}
+\else
+\definecolor{ink}{HTML}{000000}
+\definecolor{muted}{HTML}{000000}
+\fi
+\definecolor{measurement}{HTML}{F9EBE5}
+\definecolor{gaussian}{HTML}{E7F0FA}
+\definecolor{outline}{HTML}{78828B}
+\definecolor{backaction}{HTML}{B03A2E}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\sffamily\small,text=ink,
+  stage/.style={draw=outline,line width=.55pt,rounded corners=2pt,
+    minimum height=1.05cm,align=center,inner sep=5pt},
+  first/.style={stage,text width=5.0cm},
+  final/.style={stage,text width=4.0cm,fill=measurement},
+  flow/.style={-{Latex[length=2.2mm,width=1.6mm]},draw=ink,line width=.7pt},
+  wire/.style={draw=ink,line width=.7pt},
+  note/.style={font=\sffamily\footnotesize,text=muted,align=center},
+  heading/.style={anchor=west,font=\sffamily\normalsize},
+  colhead/.style={font=\sffamily\small,align=center}
+]
+  % Column headings: which generators each column obtains.
+  \node[colhead] at (5.05,3.10) {First $n$ generators, $D(\bm{\xi}_j)$};
+  \node[colhead] at (11.45,3.10) {Remaining $n$ generators, $D(\bm{\eta}_j)$};
+
+  % (a,b) Aligned protocol rows.
+  \node[heading] at (0,2.86) {(a) Reference};
+  \node[heading] at (0,1.04) {(b) Reduced};
+
+  \node[font=\normalsize] (vacref) at (.65,2.05) {$\ket{\mathrm{vac}}^{\otimes n}$};
+  \node[font=\normalsize] (vacred) at (.65,.23) {$\ket{\mathrm{vac}}^{\otimes n}$};
+  \node[first,fill=measurement] (xi) at (5.05,2.05)
+    {$n$ modular measurements\\[4pt]
+     {\footnotesize\color{muted}$n$ GKP ancillae}};
+  \node[first,fill=gaussian] (gauss) at (5.05,.23)
+    {Gaussian input, no GKP ancilla\\[4pt]
+     {\footnotesize\color{muted}$n$ squeezed modes $+$ passive $\hat U_G$}};
+  \node[note] at (5.05,-.54)
+    {Satisfies these $n$ conditions approximately};
+
+  \node[final] (etaref) at (11.45,2.05)
+    {$n$ modular measurements\\[4pt]
+     {\footnotesize\color{muted}$n$ GKP ancillae}};
+  \node[final] (etared) at (11.45,.23)
+    {$n$ modular measurements\\[4pt]
+     {\footnotesize\color{muted}$n$ GKP ancillae}};
+  \node[font=\normalsize] (outref) at (15.75,2.05) {$\rho_{\mathrm{out}}^{\mathrm{ref}}$};
+  \node[font=\normalsize] (outred) at (15.75,.23) {$\rho_{\mathrm{out}}^{\mathrm{red}}$};
+  \node[note] at (15.75,1.52) {$2n$ GKP ancillae};
+  \node[note] at (15.75,-.30) {$n$ GKP ancillae};
+
+  \begin{scope}[on background layer]
+    \node[draw=muted,line width=.65pt,dashed,rounded corners=3pt,
+      inner xsep=6pt,inner ysep=6pt,fit=(etaref)(etared)] {};
+  \end{scope}
+  \node[note] at (11.45,-.92)
+    {Identical in (a) and (b):\\ same order, ancilla states, and feedforward};
+
+  \draw[flow] (vacref.east) -- (xi.west);
+  \draw[flow] (xi.east) -- (etaref.west);
+  \draw[flow] (etaref.east) -- (outref.west);
+  \draw[flow] (vacred.east) -- (gauss.west);
+  \draw[flow] (gauss.east) -- (etared.west);
+  \draw[flow] (etared.east) -- (outred.west);
+
+  % (c) One modular measurement, with the two transfers of the coupling.
+  \draw[draw=outline!45,line width=.45pt] (0,-1.45) -- (16.85,-1.45);
+  \node[heading] at (0,-1.86) {(c) One modular measurement};
+  \node[note,anchor=west] at (0,-2.30)
+    {$\hat S_j=\exp\!\bigl(i\sqrt{2\pi}\,g_j\hat Q_j\bigr)$;\quad period $\sqrt{2\pi}/g_j$};
+  \begin{scope}[yshift=-.92cm]
+  \coordinate (ydata) at (0,-2.48);
+  \coordinate (yanc) at (0,-3.86);
+  \node[anchor=west] at (.0,-2.48) {Data modes};
+  \node[anchor=west] at (.0,-3.86) {GKP ancilla};
+  \node[font=\normalsize] (datain) at (2.40,-2.48) {$\rho$};
+  \node[font=\normalsize] (ancillain) at (2.40,-3.86) {$\ket{\varnothing_j}$};
+
+  % Coupling region: a shaded box behind the two wires.
+  \begin{scope}[on background layer]
+    \node[draw=outline,line width=.6pt,fill=gaussian,rounded corners=2pt,
+      minimum width=5.90cm,minimum height=2.02cm,inner sep=0pt]
+      (coupling) at (6.10,-3.17) {};
+  \end{scope}
+  \node[anchor=south] at (coupling.north) {Coupling $\hat U_j$};
+
+  \node[draw=outline,line width=.6pt,fill=measurement,rounded corners=2pt,
+    minimum width=2.45cm,minimum height=.75cm,align=center,inner sep=4pt]
+    (homodyne) at (11.05,-3.86)
+    {Homodyne\quad{\normalsize$\displaystyle\qanc$}};
+
+  \node[draw=outline,line width=.6pt,fill=gaussian,rounded corners=2pt,
+    minimum width=3.70cm,minimum height=1.10cm,align=center,inner sep=5pt]
+    (correction) at (14.35,-2.48)
+    {Feedforward $\hat C_j(m_j)$\\[4pt]
+     {\footnotesize\color{muted}$\hat Q_j\leftarrow\hat Q_j-m_j/g_j$}};
+
+  % Wires run through the coupling region.
+  \draw[wire] (datain.east) -- (correction.west);
+  \draw[wire] (ancillain.east) -- (homodyne.west);
+  \draw[flow] (correction.east) -- (16.85,-2.48);
+  \draw[flow,dashed] (homodyne.east) --
+    node[above,pos=.30,font=\normalsize,inner sep=3pt] {$m_j$}
+    (14.35,-3.86) -- (correction.south);
+
+  % Transfer 1 (measurement): data quadrature onto the ancilla position.
+  \fill[ink] (3.55,-2.48) circle (1.7pt);
+  \draw[flow,line width=.9pt] (3.55,-2.48) -- (3.55,-3.82);
+  \node[anchor=west,align=left,inner sep=2pt] at (3.68,-3.17)
+    {{\footnotesize Measurement}\\[1pt]
+     {\footnotesize$\qanc\leftarrow\qanc+g_j\hat Q_j$}};
+
+  % Transfer 2 (back-action): ancilla momentum onto the conjugate data quadrature.
+  \fill[backaction] (6.45,-3.86) circle (1.7pt);
+  \draw[-{Latex[length=2.2mm,width=1.6mm]},draw=backaction,line width=.9pt]
+    (6.45,-3.86) -- (6.45,-2.52);
+  \node[anchor=west,align=left,inner sep=2pt,text=backaction] at (6.58,-3.17)
+    {{\footnotesize Back-action}\\[1pt]
+     {\footnotesize$\hat P_j\leftarrow\hat P_j-g_j\panc$}};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

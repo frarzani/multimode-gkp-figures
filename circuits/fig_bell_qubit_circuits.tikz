@@ -1,0 +1,30 @@
+\begingroup
+\input{bell_circuit_style.tikz}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{9}{11}\selectfont]
+\input{bell_circuit_overview.tikz}
+\begin{scope}[yshift=-7.27cm]
+\path[panel] (0,0) rectangle (17.4,-\BellPanelCHeight);
+\node[letter] at (.28,-.34) {c};
+\node[title] at (.88,-.34) {An $N$-round pulse sequence of Rabi interactions};
+\node[sequence,minimum width=2.62cm,minimum height=.56cm,inner sep=3pt]
+  (UN) at (4.26,-0.98) {$\hat{\mathcal U}_N(\hat Q,\hat P)$};
+\node[anchor=base west,inner sep=2pt,font=\fontsize{10}{12}\selectfont]
+  at ([xshift=2pt]UN.base east)
+  {$=\underbrace{(\hat W_N\hat V_N\hat U_N)}_{\textrm{round }N}
+     \cdots
+     \underbrace{(\hat W_1\hat V_1\hat U_1)}_{\textrm{round }1}$};
+\node[rmnote] at (.88,-\BellRoundTextY)
+  {Round $k$: apply $\hat U_k$, then $\hat V_k$, then $\hat W_k$};
+\draw[wire] (2.95,-\BellWireQ)--(16.45,-\BellWireQ);
+\draw[wire] (2.95,-\BellWireA)--(16.45,-\BellWireA);
+\node[labelleft] at (2.80,-\BellWireQ) {quadratures $(\hat Q,\hat P)$};
+\node[labelleft] at (2.80,-\BellWireA) {qubit $a$};
+\bellRabi{5.00}{-\BellWireQ}{-\BellWireA}{u_k\hat Q}{\hat\sigma_y}{bellyellow}
+\bellRabi{9.25}{-\BellWireQ}{-\BellWireA}{v_k\hat P}{\hat\sigma_x}{bellblue}
+\bellRabi{13.50}{-\BellWireQ}{-\BellWireA}{w_k\hat Q}{\hat\sigma_y}{bellyellow}
+\node[anchor=north,inner sep=1pt,text=bellmuted] at (5.00,-\BellGateLabelY) {$\hat U_k$};
+\node[anchor=north,inner sep=1pt,text=bellmuted] at (9.25,-\BellGateLabelY) {$\hat V_k$};
+\node[anchor=north,inner sep=1pt,text=bellmuted] at (13.50,-\BellGateLabelY) {$\hat W_k$};
+\end{scope}
+\end{tikzpicture}
+\endgroup

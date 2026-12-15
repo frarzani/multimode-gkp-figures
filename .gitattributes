@@ -1,0 +1,4 @@
+data/* -text
+*.py text eol=lf
+*.tex text eol=lf
+*.tikz text eol=lf

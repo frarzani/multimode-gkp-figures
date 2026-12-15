@@ -1,0 +1,15 @@
+GKP Half-Stabilizer Trade-off Simulations
+
+This repository contains research companion scripts for simulations built on
+lcg_plus.
+
+lcg_plus is maintained by qpit and distributed under Apache-2.0:
+https://github.com/qpit/lcg_plus
+
+The Apache-2.0 license text is included in LICENSE.
+
+
+Multimode GKP preparation figures
+The plotting and circuit sources have been adapted for standalone figure
+reproduction. This distribution uses NumPy, SciPy, Matplotlib and pdfLaTeX.
+It does not redistribute lcg_plus.

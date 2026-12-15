@@ -1,0 +1,185 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb,lmodern}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{263747}
+\definecolor{local}{HTML}{69529A}
+\definecolor{collective}{HTML}{187C92}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink,
+ wire/.style={draw=ink,line width=.55pt},
+ classical/.style={draw=ink!70,dashed,-{Latex[length=1.5mm]}},
+ gate/.style={draw=ink!60,fill=black!2,rounded corners=1pt,align=center,inner sep=3pt}]
+
+\begin{scope}[shift={(0,0)}]
+\draw[draw=black!15,rounded corners=2pt] (0,.65) rectangle (8.65,-4.22);
+\node[anchor=west,text=collective,font=\bfseries] at (.15,.35) {(a) Measure $Z_1Z_2^{-1}$};
+\node[anchor=west,font=\footnotesize] at (.15,-.05) {Ancilla: Momentum comb};
+\node[anchor=east,font=\footnotesize] at (1.13,-0.95) {Mode 1};
+\draw[wire] (1.25,-0.95) -- (8.35,-0.95);
+\node[anchor=east,font=\footnotesize] at (1.13,-1.48) {Mode 2};
+\draw[wire] (1.25,-1.48) -- (8.35,-1.48);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.01) {Mode 3};
+\draw[wire] (1.25,-2.01) -- (8.35,-2.01);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.86) {GKP};
+\draw[wire] (1.25,-2.86) -- (6.25,-2.86);
+\draw[wire] (2.1,-0.95) -- (2.1,-2.86);
+\fill[ink] (2.1,-0.95) circle (1.8pt);
+\draw[wire,fill=white] (2.1,-2.86) circle (.075);
+\draw[wire] (2.025,-2.86) -- (2.1750000000000003,-2.86);
+\draw[wire] (2.1,-2.935) -- (2.1,-2.7849999999999997);
+\node[font=\footnotesize] at (2.1,-.52) {$g=1/\sqrt2$};
+\draw[wire] (4.0,-1.48) -- (4.0,-2.86);
+\fill[ink] (4.0,-1.48) circle (1.8pt);
+\draw[wire,fill=white] (4.0,-2.86) circle (.075);
+\draw[wire] (3.925,-2.86) -- (4.075,-2.86);
+\draw[wire] (4.0,-2.935) -- (4.0,-2.7849999999999997);
+\node[font=\footnotesize] at (4.0,-.52) {$g=-1/\sqrt2$};
+\node[gate,minimum height=.5cm,minimum width=.9cm,font=\small] at (6.65,-2.86) {$\hat q_S$};
+\node[gate,minimum height=1.5cm,minimum width=1cm,font=\footnotesize] at (7.65,-1.48) {Feed-\\forward};
+\draw[classical] (7.1,-2.86) -- (7.65,-2.86) -- (7.65,-2.23);
+\node[font=\footnotesize,anchor=north] at (7.45,-2.94) {$m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.52) {Shift: $\delta q_1=-\sqrt2\,m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.96) {Readout: $\hat q_S+(\hat q_1-\hat q_2)/\sqrt2$};
+\end{scope}
+\begin{scope}[shift={(9,0)}]
+\draw[draw=black!15,rounded corners=2pt] (0,.65) rectangle (8.65,-4.22);
+\node[anchor=west,text=local,font=\bfseries] at (.15,.35) {(b) Measure $\hat S_q^1$};
+\node[anchor=west,font=\footnotesize] at (.15,-.05) {Ancilla: Fourier-rotated comb};
+\node[anchor=east,font=\footnotesize] at (1.13,-0.95) {Mode 1};
+\draw[wire] (1.25,-0.95) -- (8.35,-0.95);
+\node[anchor=east,font=\footnotesize] at (1.13,-1.48) {Mode 2};
+\draw[wire] (1.25,-1.48) -- (8.35,-1.48);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.01) {Mode 3};
+\draw[wire] (1.25,-2.01) -- (8.35,-2.01);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.86) {GKP};
+\draw[wire] (1.25,-2.86) -- (6.25,-2.86);
+\draw[wire] (3.0,-0.95) -- (3.0,-2.86);
+\fill[ink] (3.0,-2.86) circle (1.8pt);
+\draw[wire,fill=white] (3.0,-0.95) circle (.075);
+\draw[wire] (2.925,-0.95) -- (3.075,-0.95);
+\draw[wire] (3.0,-1.025) -- (3.0,-0.875);
+\node[font=\footnotesize] at (3.0,-.52) {$g=\sqrt2$};
+\node[gate,minimum height=.5cm,minimum width=.9cm,font=\small] at (6.65,-2.86) {$\hat p_S$};
+\node[gate,minimum height=1.5cm,minimum width=1cm,font=\footnotesize] at (7.65,-1.48) {Feed-\\forward};
+\draw[classical] (7.1,-2.86) -- (7.65,-2.86) -- (7.65,-2.23);
+\node[font=\footnotesize,anchor=north] at (7.45,-2.94) {$m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.52) {Shift: $\delta p_1=m/\sqrt2,\quad\delta p_3=-m/\sqrt2$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.96) {Readout: $\hat p_S-\sqrt2\,\hat p_1$};
+\end{scope}
+\begin{scope}[shift={(0,-5.15)}]
+\draw[draw=black!15,rounded corners=2pt] (0,.65) rectangle (8.65,-4.22);
+\node[anchor=west,text=collective,font=\bfseries] at (.15,.35) {(c) Measure $Z_2Z_3^{-1}$};
+\node[anchor=west,font=\footnotesize] at (.15,-.05) {Ancilla: Momentum comb};
+\node[anchor=east,font=\footnotesize] at (1.13,-0.95) {Mode 1};
+\draw[wire] (1.25,-0.95) -- (8.35,-0.95);
+\node[anchor=east,font=\footnotesize] at (1.13,-1.48) {Mode 2};
+\draw[wire] (1.25,-1.48) -- (8.35,-1.48);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.01) {Mode 3};
+\draw[wire] (1.25,-2.01) -- (8.35,-2.01);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.86) {GKP};
+\draw[wire] (1.25,-2.86) -- (6.25,-2.86);
+\draw[wire] (2.1,-1.48) -- (2.1,-2.86);
+\fill[ink] (2.1,-1.48) circle (1.8pt);
+\draw[wire,fill=white] (2.1,-2.86) circle (.075);
+\draw[wire] (2.025,-2.86) -- (2.1750000000000003,-2.86);
+\draw[wire] (2.1,-2.935) -- (2.1,-2.7849999999999997);
+\node[font=\footnotesize] at (2.1,-.52) {$g=1/\sqrt2$};
+\draw[wire] (4.0,-2.01) -- (4.0,-2.86);
+\fill[ink] (4.0,-2.01) circle (1.8pt);
+\draw[wire,fill=white] (4.0,-2.86) circle (.075);
+\draw[wire] (3.925,-2.86) -- (4.075,-2.86);
+\draw[wire] (4.0,-2.935) -- (4.0,-2.7849999999999997);
+\node[font=\footnotesize] at (4.0,-.52) {$g=-1/\sqrt2$};
+\node[gate,minimum height=.5cm,minimum width=.9cm,font=\small] at (6.65,-2.86) {$\hat q_S$};
+\node[gate,minimum height=1.5cm,minimum width=1cm,font=\footnotesize] at (7.65,-1.48) {Feed-\\forward};
+\draw[classical] (7.1,-2.86) -- (7.65,-2.86) -- (7.65,-2.23);
+\node[font=\footnotesize,anchor=north] at (7.45,-2.94) {$m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.52) {Shift: $\delta q_1=\delta q_2=-\sqrt2\,m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.96) {Readout: $\hat q_S+(\hat q_2-\hat q_3)/\sqrt2$};
+\end{scope}
+\begin{scope}[shift={(9,-5.15)}]
+\draw[draw=black!15,rounded corners=2pt] (0,.65) rectangle (8.65,-4.22);
+\node[anchor=west,text=local,font=\bfseries] at (.15,.35) {(d) Measure $\hat S_q^2$};
+\node[anchor=west,font=\footnotesize] at (.15,-.05) {Ancilla: Fourier-rotated comb};
+\node[anchor=east,font=\footnotesize] at (1.13,-0.95) {Mode 1};
+\draw[wire] (1.25,-0.95) -- (8.35,-0.95);
+\node[anchor=east,font=\footnotesize] at (1.13,-1.48) {Mode 2};
+\draw[wire] (1.25,-1.48) -- (8.35,-1.48);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.01) {Mode 3};
+\draw[wire] (1.25,-2.01) -- (8.35,-2.01);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.86) {GKP};
+\draw[wire] (1.25,-2.86) -- (6.25,-2.86);
+\draw[wire] (3.0,-1.48) -- (3.0,-2.86);
+\fill[ink] (3.0,-2.86) circle (1.8pt);
+\draw[wire,fill=white] (3.0,-1.48) circle (.075);
+\draw[wire] (2.925,-1.48) -- (3.075,-1.48);
+\draw[wire] (3.0,-1.555) -- (3.0,-1.405);
+\node[font=\footnotesize] at (3.0,-.52) {$g=\sqrt2$};
+\node[gate,minimum height=.5cm,minimum width=.9cm,font=\small] at (6.65,-2.86) {$\hat p_S$};
+\node[gate,minimum height=1.5cm,minimum width=1cm,font=\footnotesize] at (7.65,-1.48) {Feed-\\forward};
+\draw[classical] (7.1,-2.86) -- (7.65,-2.86) -- (7.65,-2.23);
+\node[font=\footnotesize,anchor=north] at (7.45,-2.94) {$m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.52) {Shift: $\delta p_2=m/\sqrt2,\quad\delta p_3=-m/\sqrt2$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.96) {Readout: $\hat p_S-\sqrt2\,\hat p_2$};
+\end{scope}
+\begin{scope}[shift={(0,-10.3)}]
+\draw[draw=black!15,rounded corners=2pt] (0,.65) rectangle (8.65,-4.22);
+\node[anchor=west,text=collective,font=\bfseries] at (.15,.35) {(e) Measure $X_1X_2X_3$};
+\node[anchor=west,font=\footnotesize] at (.15,-.05) {Ancilla: Fourier-rotated comb};
+\node[anchor=east,font=\footnotesize] at (1.13,-0.95) {Mode 1};
+\draw[wire] (1.25,-0.95) -- (8.35,-0.95);
+\node[anchor=east,font=\footnotesize] at (1.13,-1.48) {Mode 2};
+\draw[wire] (1.25,-1.48) -- (8.35,-1.48);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.01) {Mode 3};
+\draw[wire] (1.25,-2.01) -- (8.35,-2.01);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.86) {GKP};
+\draw[wire] (1.25,-2.86) -- (6.25,-2.86);
+\draw[wire] (1.9,-0.95) -- (1.9,-2.86);
+\fill[ink] (1.9,-2.86) circle (1.8pt);
+\draw[wire,fill=white] (1.9,-0.95) circle (.075);
+\draw[wire] (1.825,-0.95) -- (1.9749999999999999,-0.95);
+\draw[wire] (1.9,-1.025) -- (1.9,-0.875);
+\draw[wire] (3.4,-1.48) -- (3.4,-2.86);
+\fill[ink] (3.4,-2.86) circle (1.8pt);
+\draw[wire,fill=white] (3.4,-1.48) circle (.075);
+\draw[wire] (3.3249999999999997,-1.48) -- (3.475,-1.48);
+\draw[wire] (3.4,-1.555) -- (3.4,-1.405);
+\draw[wire] (4.9,-2.01) -- (4.9,-2.86);
+\fill[ink] (4.9,-2.86) circle (1.8pt);
+\draw[wire,fill=white] (4.9,-2.01) circle (.075);
+\draw[wire] (4.825,-2.01) -- (4.9750000000000005,-2.01);
+\draw[wire] (4.9,-2.085) -- (4.9,-1.9349999999999998);
+\node[font=\footnotesize] at (3.4,-.52) {$g=-1/\sqrt2$ for each coupling};
+\node[gate,minimum height=.5cm,minimum width=.9cm,font=\small] at (6.65,-2.86) {$\hat p_S$};
+\node[gate,minimum height=1.5cm,minimum width=1cm,font=\footnotesize] at (7.65,-1.48) {Feed-\\forward};
+\draw[classical] (7.1,-2.86) -- (7.65,-2.86) -- (7.65,-2.23);
+\node[font=\footnotesize,anchor=north] at (7.45,-2.94) {$m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.52) {Shift: $\delta p_3=-\sqrt2\,m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.96) {Readout: $\hat p_S+(\hat p_1+\hat p_2+\hat p_3)/\sqrt2$};
+\end{scope}
+\begin{scope}[shift={(9,-10.3)}]
+\draw[draw=black!15,rounded corners=2pt] (0,.65) rectangle (8.65,-4.22);
+\node[anchor=west,text=local,font=\bfseries] at (.15,.35) {(f) Measure $\hat S_p^3$};
+\node[anchor=west,font=\footnotesize] at (.15,-.05) {Ancilla: Momentum comb};
+\node[anchor=east,font=\footnotesize] at (1.13,-0.95) {Mode 1};
+\draw[wire] (1.25,-0.95) -- (8.35,-0.95);
+\node[anchor=east,font=\footnotesize] at (1.13,-1.48) {Mode 2};
+\draw[wire] (1.25,-1.48) -- (8.35,-1.48);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.01) {Mode 3};
+\draw[wire] (1.25,-2.01) -- (8.35,-2.01);
+\node[anchor=east,font=\footnotesize] at (1.13,-2.86) {GKP};
+\draw[wire] (1.25,-2.86) -- (6.25,-2.86);
+\draw[wire] (3.0,-2.01) -- (3.0,-2.86);
+\fill[ink] (3.0,-2.01) circle (1.8pt);
+\draw[wire,fill=white] (3.0,-2.86) circle (.075);
+\draw[wire] (2.925,-2.86) -- (3.075,-2.86);
+\draw[wire] (3.0,-2.935) -- (3.0,-2.7849999999999997);
+\node[font=\footnotesize] at (3.0,-.52) {$g=-\sqrt2$};
+\node[gate,minimum height=.5cm,minimum width=.9cm,font=\small] at (6.65,-2.86) {$\hat q_S$};
+\node[gate,minimum height=1.5cm,minimum width=1cm,font=\footnotesize] at (7.65,-1.48) {Feed-\\forward};
+\draw[classical] (7.1,-2.86) -- (7.65,-2.86) -- (7.65,-2.23);
+\node[font=\footnotesize,anchor=north] at (7.45,-2.94) {$m$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.52) {Shift: $\delta q_1=\delta q_2=\delta q_3=m/\sqrt2$};
+\node[anchor=west,font=\footnotesize] at (.15,-3.96) {Readout: $\hat q_S-\sqrt2\,\hat q_3$};
+\end{scope}
+\end{tikzpicture}\end{document}

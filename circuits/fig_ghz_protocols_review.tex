@@ -1,0 +1,39 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage{amsmath,amssymb,bm,lmodern}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{local}{HTML}{69529A}
+\definecolor{collective}{HTML}{187C92}
+\definecolor{ink}{HTML}{263747}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink,
+ arrow/.style={-{Latex[length=1.6mm]},draw=ink,line width=.55pt},
+ stage/.style={draw=ink!55,rounded corners=2pt,fill=black!2,align=center,
+ minimum height=1.12cm,minimum width=5.05cm,inner sep=5pt},
+ loss/.style={draw=ink!55,rounded corners=2pt,fill=black!2,align=center,
+ minimum height=1.12cm,minimum width=1.25cm,font=\footnotesize}]
+\newcommand{\localops}{$\hat S_q^1\quad\hat S_q^2\quad\hat S_p^3$}
+\newcommand{\collectiveops}{$Z_1Z_2^{-1}\quad Z_2Z_3^{-1}\quad X_1X_2X_3$}
+\foreach \y/\label/\count in {0/{(a) Reduced A}/3,-2/{(b) Reduced B}/3,-4/{(c) Reference A}/6,-6/{(d) Reference B}/6}{
+  \node[anchor=west,font=\bfseries\small] at (0,\y+.95) {\label};
+  \node[anchor=east,font=\footnotesize] at (17.1,\y+.95) {\count\ GKP ancillae};
+  \node[align=center,font=\footnotesize] (in) at (.55,\y) {Three-mode\\vacuum};
+  \draw[arrow] (1.25,\y)--(1.65,\y);
+  \draw[arrow] (6.75,\y)--(7.25,\y);
+  \draw[arrow] (12.35,\y)--(12.85,\y);
+  \node[loss] at (13.5,\y) {Output loss\\$\mathcal L_\tau^{\otimes3}$};
+  \draw[arrow] (14.17,\y)--(14.75,\y);
+}
+\node[stage] at (4.2,0) {Product squeezed input\\[3pt]$p_1,\ p_2,\ q_3$ squeezed};
+\node[stage,draw=collective,fill=collective!4] at (9.8,0) {Three collective measurements\\[3pt]\collectiveops};
+\node at (15.8,0) {$\rho_{\mathrm{out}}^{\mathrm{red},A}$};
+\node[stage] at (4.2,-2) {Entangled Gaussian input\\[2pt]\footnotesize Squeezed quadratures:\\[2pt]\footnotesize$q_1-q_2,\ q_2-q_3,\ p_1+p_2+p_3$};
+\node[stage,draw=local,fill=local!4] at (9.8,-2) {Three local measurements\\[3pt]\localops};
+\node at (15.8,-2) {$\rho_{\mathrm{out}}^{\mathrm{red},B}$};
+\node[stage,draw=local,fill=local!4] at (4.2,-4) {Three local measurements\\[3pt]\localops};
+\node[stage,draw=collective,fill=collective!4] at (9.8,-4) {Three collective measurements\\[3pt]\collectiveops};
+\node at (15.8,-4) {$\rho_{\mathrm{out}}^{\mathrm{ref},A}$};
+\node[stage,draw=collective,fill=collective!4] at (4.2,-6) {Three collective measurements\\[3pt]\collectiveops};
+\node[stage,draw=local,fill=local!4] at (9.8,-6) {Three local measurements\\[3pt]\localops};
+\node at (15.8,-6) {$\rho_{\mathrm{out}}^{\mathrm{ref},B}$};
+\end{tikzpicture}
+\end{document}

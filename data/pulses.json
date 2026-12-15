@@ -1,0 +1,110 @@
+{
+  "1": {
+    "u": [
+      0.0
+    ],
+    "asymptotic_chi": 0.5,
+    "asymptotic_db": 6.563244116489955,
+    "global_searches": [],
+    "sensor_db": 3.9307720294173567
+  },
+  "2": {
+    "u": [
+      0.0,
+      0.06539629018306743
+    ],
+    "asymptotic_chi": 0.8090169943749475,
+    "asymptotic_db": 11.709464600235439,
+    "global_searches": [
+      {
+        "seed": 17,
+        "u": [
+          0.0,
+          0.06539628615996174
+        ],
+        "chi": 0.8090169943749475,
+        "nfev": 394
+      },
+      {
+        "seed": 20260906,
+        "u": [
+          0.0,
+          0.06539628784432341
+        ],
+        "chi": 0.8090169943749476,
+        "nfev": 454
+      }
+    ],
+    "selection": "Small-angle stationary sequence, checked against two seeded searches; no proof of a global optimum",
+    "sensor_db": 8.699857081225323
+  },
+  "3": {
+    "u": [
+      0.0,
+      0.04032715417012417,
+      0.02554426954273644
+    ],
+    "asymptotic_chi": 0.9389792202928773,
+    "asymptotic_db": 16.980718430538566,
+    "global_searches": [
+      {
+        "seed": 17,
+        "u": [
+          0.0,
+          0.04032715354257556,
+          0.025544269210373373
+        ],
+        "chi": 0.9389792202928773,
+        "nfev": 1739
+      },
+      {
+        "seed": 20260906,
+        "u": [
+          0.0,
+          0.04032715543409801,
+          0.025544271456121682
+        ],
+        "chi": 0.9389792202928773,
+        "nfev": 1663
+      }
+    ],
+    "selection": "Small-angle stationary sequence, checked against two seeded searches; no proof of a global optimum",
+    "sensor_db": 13.970418473919556
+  },
+  "4": {
+    "u": [
+      0.0,
+      0.024230269592621416,
+      0.015048440660510018,
+      0.008066846965515753
+    ],
+    "asymptotic_chi": 0.9818475492849859,
+    "asymptotic_db": 22.342427093850013,
+    "global_searches": [
+      {
+        "seed": 17,
+        "u": [
+          0.0,
+          0.024230269013807423,
+          0.015048440153536206,
+          0.008066847034774421
+        ],
+        "chi": 0.9818475492849859,
+        "nfev": 3573
+      },
+      {
+        "seed": 20260906,
+        "u": [
+          0.0,
+          0.02423026844160909,
+          0.015048440137969236,
+          0.00806684704672064
+        ],
+        "chi": 0.9818475492849856,
+        "nfev": 4060
+      }
+    ],
+    "selection": "Small-angle stationary sequence, checked against two seeded searches; no proof of a global optimum",
+    "sensor_db": 19.332127137214233
+  }
+}

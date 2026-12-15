@@ -1,0 +1,60 @@
+\begin{scope}
+\path[panel] (0,0) rectangle (17.4,-3.18);
+\node[letter] at (.28,-.34) {a};
+\node[title] at (.88,-.34) {\BellTitleA};
+\draw[wire] (2.40,-1.00)--(15.75,-1.00);
+\draw[wire] (2.40,-2.70)--(15.75,-2.70);
+\draw[wire] (5.98,-1.85)--(12.35,-1.85);
+\node[labelleft] at (2.24,-1.00) {mode 1\quad$|\mathrm{vac}\rangle$};
+\node[labelleft] at (2.24,-2.70) {mode 2\quad$|\mathrm{vac}\rangle$};
+\node[labelleft] at (5.90,-1.85) {$|0\rangle_a$};
+\node[gauss] at (2.91,-1.00) {$S(-r)$};
+\node[gauss] at (2.91,-2.70) {$S(-r)$};
+\node[sequence,minimum height=1.35cm] at (7.25,-1.425)
+  {$\hat{\mathcal U}_N(\hat Q_1,\hat P_1)$};
+\node[reset] at (9.00,-1.85) {reset};
+\node[sequence,minimum height=1.35cm] at (11.00,-2.275)
+  {$\hat{\mathcal U}_N(\hat Q_2,\hat P_2)$};
+\node[output] at (12.30,-1.85) {$\mathrm{Tr}_a$};
+\node[gauss,minimum width=.88cm,minimum height=2.23cm] at (14.55,-1.85)
+  {$\hat B$\\[1pt]\scriptsize 50:50};
+\node[anchor=south,inner sep=2pt] at (13.18,-.95) {\scriptsize qunaught};
+\node[anchor=south,inner sep=2pt] at (13.18,-2.65) {\scriptsize qunaught};
+\draw[decorate,decoration={brace,amplitude=4pt},draw=bellmuted]
+  (15.90,-1.00)--(15.90,-2.70);
+\node[output] at (16.14,-1.85) {\BellOutA};
+\end{scope}
+
+\begin{scope}[yshift=-3.45cm]
+\path[panel] (0,0) rectangle (17.4,-3.55);
+\node[letter] at (.28,-.34) {b};
+\node[title] at (.88,-.34) {\BellTitleB};
+\draw[wire] (2.40,-1.40)--(15.75,-1.40);
+\draw[wire] (2.40,-3.10)--(15.75,-3.10);
+\draw[wire] (5.98,-2.25)--(12.35,-2.25);
+\node[labelleft] at (2.24,-1.40) {mode 1\quad$|\mathrm{vac}\rangle$};
+\node[labelleft] at (2.24,-3.10) {mode 2\quad$|\mathrm{vac}\rangle$};
+\node[labelleft] at (5.90,-2.25) {$|0\rangle_a$};
+\node[gauss] at (2.91,-1.40) {$S(-r)$};
+\node[gauss] at (2.91,-3.10) {$S(-r)$};
+\node[gauss,minimum width=.62cm] at (3.78,-3.10) {$F_2$};
+\node[anchor=south,inner sep=2pt,font=\fontsize{7}{9}\selectfont,text=bellmuted]
+  at (3.78,-2.82) {$\pi/2$};
+\node[gauss,minimum width=.88cm,minimum height=2.23cm] at (4.70,-2.25)
+  {$\hat B$\\[1pt]\scriptsize 50:50};
+\draw[decorate,decoration={brace,amplitude=3pt},draw=bellmuted]
+  (3.43,-.94)--(5.16,-.94);
+\node[anchor=south,inner sep=2pt,font=\fontsize{8}{10}\selectfont,text=bellmuted]
+  at (4.30,-.90) {$\hat U_G=\hat B F_2$};
+\node[sequence,minimum height=2.23cm] at (7.25,-2.25)
+  {$\hat{\mathcal U}_N(\hat Q_1,\hat P_1)$\\[4pt]
+   \scriptsize target: $\hat S_p^{\,1}$};
+\node[reset] at (9.00,-2.25) {reset};
+\node[sequence,minimum height=2.23cm] at (11.00,-2.25)
+  {$\hat{\mathcal U}_N(\hat Q_2,\hat P_2)$\\[4pt]
+   \scriptsize target: $\hat S_q^{\,2}$};
+\node[output] at (12.30,-2.25) {$\mathrm{Tr}_a$};
+\draw[decorate,decoration={brace,amplitude=4pt},draw=bellmuted]
+  (15.90,-1.40)--(15.90,-3.10);
+\node[output] at (16.14,-2.25) {\BellOutB};
+\end{scope}
