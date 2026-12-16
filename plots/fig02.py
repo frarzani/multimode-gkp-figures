@@ -120,10 +120,14 @@ def main():
         ),
     ]
     fig, axes = plt.subplots(
-        2, 2, figsize=(10.8, 7.8), gridspec_kw={"width_ratios": [1.13, 1.0]}
+        2,
+        2,
+        sharex="col",
+        figsize=(10.8, 6.58),
+        gridspec_kw={"width_ratios": [1.13, 1.0]},
     )
     fig.subplots_adjust(
-        left=0.085, right=0.96, bottom=0.22, top=0.95, wspace=0.29, hspace=0.36
+        left=0.085, right=0.96, bottom=0.171, top=0.945, wspace=0.29, hspace=0.175
     )
     for row, (code, title, norm, ratio) in enumerate(specs):
         ax, gax = axes[row]
@@ -133,7 +137,7 @@ def main():
         ax.set_xlim(5.6, 20.4)
         ax.set_xticks([6, 8, 10, 12, 14, 16, 18, 20])
         ax.grid(alpha=0.2)
-        ax.set_xlabel(r"Sensor = Gaussian ansatz squeezing (dB)")
+
         ax.set_ylabel("Output effective squeezing (dB)")
         grid = np.exp(-norm * w[:, None] ** 2 / 4) * B[None, :]
         gain = comb.effective_db(grid, norm) - comb.effective_db(H * B, norm)[None, :]
@@ -152,18 +156,20 @@ def main():
         gax.set_xlim(6, 20)
         gax.set_ylim(6, 20)
         gax.set_title(f"({chr(98 + 2 * row)}) Lossless gain", loc="left")
-        gax.set_xlabel("Sensor squeezing (dB)")
+
         gax.set_ylabel("Gaussian ansatz squeezing (dB)")
         cb = fig.colorbar(im, ax=gax, fraction=0.045, pad=0.025)
         cb.set_label("Reduced − reference (dB)", fontsize=10)
+    axes[1, 0].set_xlabel("Sensor = Gaussian ansatz squeezing (dB)")
+    axes[1, 1].set_xlabel("Sensor squeezing (dB)")
     fig.legend(
-        handles=legend,
+        handles=legend[:2] + legend[-2:] + legend[2:5],
         loc="lower center",
-        bbox_to_anchor=(0.52, 0.035),
-        ncol=3,
+        bbox_to_anchor=(0.515, 0.002),
+        ncol=4,
         frameon=False,
         fontsize=10,
-        columnspacing=1.7,
+        columnspacing=1.45,
         handlelength=2,
     )
     fig.savefig(OUT / "fig02.pdf", bbox_inches="tight")
