@@ -2,6 +2,8 @@
 
 This package builds the 14 figures for *Preparing Gottesman–Kitaev–Preskill code states enforcing only half of the stabilizers*. The figure numbers follow the manuscript with the four-mode circuit-QED example in Section VII.
 
+To generate the data behind Figs. 8 and 11 and Table II, see the [Bell Monte Carlo and circuit-QED simulations](paper_simulations/README.md). The quick build below uses the archived outputs.
+
 ## Reproduce the figures
 
 Use Python 3.13 and a TeX installation with pdfLaTeX, standalone, TikZ, Latin Modern, AMS fonts and bm. The tested setup uses CPython 3.13.12 and TeX Live 2026. Run from this directory.
@@ -39,7 +41,7 @@ In `plots/comb.py`, the vacuum variance is 1/2, a width at squeezing s in dB is 
 * `pulses.json` records the fixed single-mode pulse strengths, asymptotic overlap and equivalent ancilla squeezing. The Bell figure uses different pulse strengths.
 * The `density_reduced_*.npz` files contain the four Fourier series in panel order. In `sum_route_curves.npz` columns 1, 2 and 4 are stored consecutively, with noiseless densities on their own grid and noisy characteristic functions. The third column uses `sum_route_s.npz`. The horizontal variable is the collective quadrature divided by √π. A projection of the sum of four positions does not determine the product of the four separately binned signs.
 
-This is a figure reproduction package. It uses saved simulation outputs for Fig. 8 and the Monte Carlo points in Fig. 11. It does not rerun the device simulations, resample the trajectories, search for optimal controls, or regenerate the circuit-QED comparison tables.
+The optional simulation commands evaluate the selected pulse controls and resample the Bell trajectories. The archived figure inputs remain available for comparison. The optimization that selected the controls is outside this release.
 
 ## Checks and attribution
 

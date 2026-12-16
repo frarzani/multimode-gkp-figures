@@ -12,4 +12,9 @@ The Apache-2.0 license text is included in LICENSE.
 Multimode GKP preparation figures
 The plotting and circuit sources have been adapted for standalone figure
 reproduction. This distribution uses NumPy, SciPy, Matplotlib and pdfLaTeX.
-It does not redistribute lcg_plus.
+
+Bell Monte Carlo simulations
+The modules in paper_simulations/bell/vendor/lcg_plus are an unmodified
+subset of qpit/lcg_plus at commit 53e91f1b4a0a31af9efcc2b11f2536628d172cfe.
+Copyright 2025 Technical University of Denmark.
+See paper_simulations/bell/vendor/LICENSE for the Apache-2.0 license.
