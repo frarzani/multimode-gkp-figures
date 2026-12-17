@@ -74,7 +74,7 @@ def main():
             marker="D",
             mfc="white",
             ms=4.0,
-            label="Standard: two qunaughts + BS",
+            label="Direct: two qunaughts + BS",
         ),
         Line2D(
             [],
